@@ -1,0 +1,74 @@
+name: FrontierCoWork installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Installer version (numeric, e.g. 2026.12.8)
+        required: true
+        default: "2026.12.8"
+
+permissions:
+  contents: read
+
+jobs:
+  build-x64:
+    name: Build FrontierCoWork x64 installer
+    runs-on: windows-latest
+    env:
+      APP_VERSION: ${{ inputs.version }}
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Normalize checkout for GitVersion
+      shell: pwsh
+      run: ./scripts/Initialize-GitVersionCheckout.ps1
+
+    - name: Restore WinUI Tray App
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        ./scripts/Initialize-ReactorPackages.ps1
+        dotnet restore src/OpenClaw.Tray.WinUI -r win-x64
+
+    - name: Publish WinUI Tray App
+      shell: pwsh
+      run: dotnet publish src/OpenClaw.Tray.WinUI -c Release -r win-x64 --self-contained --no-restore -o publish-x64 -p:Version=$env:APP_VERSION -p:InformationalVersion=$env:APP_VERSION
+
+    - name: Verify x64 native runtime payload
+      shell: pwsh
+      run: .\scripts\Test-ReleaseNativeDependencies.ps1 -PayloadPath publish-x64 -RequireAppLocalVCRuntime
+
+    - name: Download Visual C++ Runtime redistributable
+      shell: pwsh
+      run: |
+        Invoke-WebRequest -Uri https://aka.ms/vc14/vc_redist.x64.exe -OutFile vc_redist.x64.exe
+        $signature = Get-AuthenticodeSignature -LiteralPath vc_redist.x64.exe
+        if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+          throw "vc_redist.x64.exe signature check failed: $($signature.Status)"
+        }
+
+    - name: Install Inno Setup
+      run: choco install innosetup -y --no-progress
+
+    - name: Build x64 installer
+      shell: pwsh
+      run: |
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=$env:APP_VERSION /DMyAppArch=x64 "/Dpublish=$env:GITHUB_WORKSPACE\publish-x64" "/DvcRedist=$env:GITHUB_WORKSPACE\vc_redist.x64.exe" "/O$env:GITHUB_WORKSPACE\Output" installer.iss
+        if ($LASTEXITCODE -ne 0) { throw 'x64 installer compilation failed.' }
+        Get-ChildItem Output | Format-Table Name, Length
+
+    - name: Upload installer
+      uses: actions/upload-artifact@v7
+      with:
+        name: FrontierCoWork-Setup-x64
+        path: Output/FrontierCoWork-Setup-x64.exe
+        if-no-files-found: error

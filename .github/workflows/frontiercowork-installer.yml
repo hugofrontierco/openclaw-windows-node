@@ -19,6 +19,9 @@ jobs:
     runs-on: windows-latest
     env:
       APP_VERSION: ${{ inputs.version || '2026.12.8' }}
+      # No OpenClaw signing certificate here; same as upstream's untagged CI builds.
+      RequireSignedCleanupHost: "false"
+      RequireSignedFileWorker: "false"
     steps:
     - uses: actions/checkout@v7
       with:

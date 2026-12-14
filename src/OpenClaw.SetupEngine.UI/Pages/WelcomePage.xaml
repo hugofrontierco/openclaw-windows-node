@@ -26,7 +26,7 @@
         </VisualStateManager.VisualStateGroups>
 
         <StackPanel Grid.Row="0" Style="{StaticResource SetupHeroPanelStyle}">
-            <TextBlock x:Uid="Onboarding_Copy_GatewayTitle" Text="Where should OpenClaw live?"
+            <TextBlock x:Uid="Onboarding_Copy_GatewayTitle" Text="Where should FrontierCoWork live?"
                        Style="{StaticResource SetupHeroTitleTextStyle}" />
             <TextBlock x:Uid="Onboarding_Copy_GatewayIntro" Style="{StaticResource SetupHeroSubtitleTextStyle}"
                        Text="The Gateway connects your AI assistant to your apps and tools. Choose where it runs. You can change this later." />

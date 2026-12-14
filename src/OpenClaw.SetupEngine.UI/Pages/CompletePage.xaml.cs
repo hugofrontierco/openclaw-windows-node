@@ -44,7 +44,7 @@ public sealed partial class CompletePage : Page
                 SetupReviewSummary review = args.ReviewSummary ?? SetupReviewSummaryBuilder.Build(new SetupConfig());
                 GatewaySummaryText.Text = review.CompletionGatewaySummary;
                 TitleText.Text = "All set!";
-                SubtitleText.Text = "OpenClaw is ready to go";
+                SubtitleText.Text = "FrontierCoWork is ready to go";
                 SubtitleText.Visibility = Visibility.Visible;
                 ErrorCard.Visibility = Visibility.Collapsed;
                 HelpLink.Visibility = Visibility.Collapsed;
@@ -56,7 +56,7 @@ public sealed partial class CompletePage : Page
                     LocalAiSummaryTitle.Text = review.LocalAiTitle ?? "Local AI installed";
                     LocalAiSummaryDescription.Text = review.LocalAiDescription ??
                         "The native llama-server router is ready. The model loads on the first request.";
-                    SubtitleText.Text = "OpenClaw and Local AI are ready";
+                    SubtitleText.Text = "FrontierCoWork and Local AI are ready";
                     LaunchButton.Content = "Open chat";
                 }
                 if (args.NativeGatewayUrl is { } nativeUrl)

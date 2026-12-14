@@ -44,7 +44,7 @@
                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
                             <TextBlock x:Uid="SettingsRow_AutoStart_Header" Text="Start with Windows" Style="{StaticResource BodyTextBlockStyle}"/>
                             <TextBlock x:Uid="SettingsRow_AutoStart_Description"
-                                       Text="Launch OpenClaw automatically when you sign in."
+                                       Text="Launch FrontierCoWork automatically when you sign in."
                                        Style="{StaticResource CaptionTextBlockStyle}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        TextWrapping="Wrap"/>
@@ -355,7 +355,7 @@
 
                 <toolkit:SettingsExpander x:Name="DesktopCompanionExpander" x:Uid="DesktopCompanion_Expander"
                                           Header="Desktop lobster"
-                                          Description="Keep an animated lobster on your desktop. Notification text appears in speech bubbles, even when OpenClaw is in the background. Drag to move; right-click for options."
+                                          Description="Keep an animated lobster on your desktop. Notification text appears in speech bubbles, even when FrontierCoWork is in the background. Drag to move; right-click for options."
                                           IsExpanded="False"
                                           AutomationProperties.AutomationId="SettingsPageDesktopCompanionExpander">
                     <toolkit:SettingsExpander.Content>
@@ -392,7 +392,7 @@
                             </toolkit:SettingsCard.Content>
                         </toolkit:SettingsCard>
                         <toolkit:SettingsCard x:Name="DesktopCompanionMinimizedCard" x:Uid="DesktopCompanion_OnlyWhenMinimized"
-                                              Header="Only show when other OpenClaw windows are minimized"
+                                              Header="Only show when other FrontierCoWork windows are minimized"
                                               Description="Hide while Setup or the chat/dashboard window is visible."
                                               Padding="16,16,44,16"
                                               IsEnabled="{Binding ShowDesktopCompanion}">
@@ -557,7 +557,7 @@
                                  IsOpen="False"
                                  IsClosable="False"
                                  Title="Gateway cleanup"
-                                 Message="Uninstalling OpenClaw in Windows Settings automatically removes managed Gateways. Use Remove Local Gateway below to remove a Gateway while keeping the app."/>
+                                 Message="Uninstalling FrontierCoWork in Windows Settings automatically removes managed Gateways. Use Remove Local Gateway below to remove a Gateway while keeping the app."/>
 
                         <Grid ColumnSpacing="24">
                             <Grid.ColumnDefinitions>

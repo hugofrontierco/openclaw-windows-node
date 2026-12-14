@@ -237,7 +237,7 @@ public sealed partial class CanvasWindow : WindowEx
         this.InitializeComponent();
         // The node opens canvases outside WindowManager; the policy keeps their Mica choice in step with Settings.
         Theming.BackdropPolicy.Apply(this);
-        Title = AppIdentity.DecorateWindowTitle("OpenClaw Canvas");
+        Title = AppIdentity.DecorateWindowTitle("FrontierCoWork Canvas");
         AutomationProperties.SetName(
             CanvasTitlebarReloadButton,
             LocalizationHelper.GetString("CanvasReloadButton_AutomationName"));

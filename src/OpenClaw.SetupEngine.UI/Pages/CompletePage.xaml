@@ -28,7 +28,7 @@
 
                 <StackPanel Spacing="10">
                     <TextBlock x:Name="TitleText" Text="All set!" Style="{StaticResource SetupHeroTitleTextStyle}" />
-                    <TextBlock x:Name="SubtitleText" Text="OpenClaw is ready to go" Style="{StaticResource SetupHeroSubtitleTextStyle}" />
+                    <TextBlock x:Name="SubtitleText" Text="FrontierCoWork is ready to go" Style="{StaticResource SetupHeroSubtitleTextStyle}" />
                 </StackPanel>
 
                 <StackPanel x:Name="SummaryPanel" Visibility="Collapsed"
@@ -100,10 +100,10 @@
 
                 <Grid x:Name="StartupRow" Style="{StaticResource SummaryRowStyle}" ColumnDefinitions="*,Auto"
                       BorderThickness="0,1">
-                    <TextBlock x:Name="StartupLabel" Text="Launch OpenClaw at startup" VerticalAlignment="Center"
+                    <TextBlock x:Name="StartupLabel" Text="Launch FrontierCoWork at startup" VerticalAlignment="Center"
                                Style="{StaticResource SetupRowTitleTextStyle}" />
                     <ToggleSwitch x:Name="StartupToggle" Grid.Column="1" OnContent="" OffContent=""
-                                  AutomationProperties.Name="Launch OpenClaw at startup"
+                                  AutomationProperties.Name="Launch FrontierCoWork at startup"
                                   HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="0" />
                 </Grid>
 

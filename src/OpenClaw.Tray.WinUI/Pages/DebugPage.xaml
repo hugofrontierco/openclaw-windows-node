@@ -88,7 +88,7 @@
                                AutomationProperties.AutomationId="DebugPageMarker"
                                Style="{StaticResource TitleTextBlockStyle}"/>
                     <TextBlock x:Uid="DiagnosticsPage_Subtitle"
-                               Text="Inspect, export, and troubleshoot your OpenClaw installation."
+                               Text="Inspect, export, and troubleshoot your FrontierCoWork installation."
                                TextWrapping="Wrap"
                                Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
@@ -387,7 +387,7 @@
 
                     <toolkit:SettingsExpander x:Uid="DiagnosticsPage_Expander_ChatOverrides"
                                              Header="Chat surface overrides"
-                                             Description="Override the Workspace chat UI. Resets when OpenClaw restarts.">
+                                             Description="Override the Workspace chat UI. Resets when FrontierCoWork restarts.">
                         <toolkit:SettingsExpander.HeaderIcon>
                             <FontIcon Glyph="{x:Bind helpers:FluentIconCatalog.Chat, Mode=OneTime}"
                                       FontFamily="{ThemeResource SymbolThemeFontFamily}"/>

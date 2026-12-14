@@ -1,4 +1,4 @@
-// Presents one AskOpenClawConversation through IChatDataProvider so the "Ask OpenClaw" Home tab renders
+// Presents one AskOpenClawConversation through IChatDataProvider so the "Ask FrontierCoWork" Home tab renders
 // on the shared chat surface (OpenClawReactorChatRoot): the same timeline bubbles, avatar, thinking row
 // and composer as an agent chat. The conversation stays the only state owner. This adapter projects its
 // snapshot into a single read-only thread and forwards composer sends; it adds no retry, queue or
@@ -29,7 +29,7 @@ internal sealed class AskOpenClawChatDataProvider : IChatDataProvider
 {
     internal const string ThreadId = "ask-openclaw";
     internal const string AgentId = "openclaw";
-    private const string Title = "Ask OpenClaw";
+    private const string Title = "Ask FrontierCoWork";
     private static readonly IReadOnlySet<string> CurrentHistory = ImmutableHashSet.Create(ThreadId);
 
     private readonly AskOpenClawConversation _conversation;

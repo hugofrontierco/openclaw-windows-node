@@ -22,7 +22,7 @@
                        Style="{StaticResource SetupHeroTitleTextStyle}" />
             <TextBlock x:Name="WelcomeDescription" x:Uid="Onboarding_Flow_WelcomeDescription"
                        Style="{StaticResource SetupHeroSubtitleTextStyle}"
-                       Text="OpenClaw connects an AI assistant to the tools on your PC. You choose what it can do, and you can change that any time." />
+                       Text="FrontierCoWork connects an AI assistant to the tools on your PC. You choose what it can do, and you can change that any time." />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" Margin="0,36,0,16" HorizontalContentAlignment="Stretch"
@@ -46,7 +46,7 @@
                                    AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock x:Name="SafetyText" x:Uid="Onboarding_Welcome_Safety" TextWrapping="Wrap"
                                    Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="AI agents are powerful, and giving them access to your PC carries risks. They can make mistakes, change or delete files, or expose private information. You can control and limit OpenClaw’s access to your PC." />
+                                   Text="AI agents are powerful, and giving them access to your PC carries risks. They can make mistakes, change or delete files, or expose private information. You can control and limit FrontierCoWork’s access to your PC." />
                         <HyperlinkButton x:Uid="Onboarding_Copy_SafetyLink" Content="Learn more about risks and safety"
                                          Style="{StaticResource SetupLinkButtonStyle}"
                                          NavigateUri="https://trust.openclaw.ai">

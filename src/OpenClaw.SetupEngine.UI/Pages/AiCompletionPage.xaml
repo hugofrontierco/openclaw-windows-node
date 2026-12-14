@@ -14,7 +14,7 @@
         <StackPanel Style="{StaticResource SetupHeroPanelStyle}">
             <TextBlock x:Uid="Onboarding_Finishing_Heading" Text="Finishing setup" Style="{StaticResource SetupHeroTitleTextStyle}" />
             <TextBlock x:Name="Detail" x:Uid="Onboarding_Finishing_Detail"
-                       Text="Applying your choices, restarting OpenClaw, and checking your AI. This may take a few minutes."
+                       Text="Applying your choices, restarting FrontierCoWork, and checking your AI. This may take a few minutes."
                        Style="{StaticResource SetupHeroSubtitleTextStyle}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="0,24,48,16" HorizontalContentAlignment="Stretch">

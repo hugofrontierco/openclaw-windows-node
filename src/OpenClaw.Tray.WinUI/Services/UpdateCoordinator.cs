@@ -62,6 +62,22 @@ internal sealed class UpdateCoordinator(
             return true; // Don't block launch
         }
 
+        // FrontierCoWork is a white-label build: the upstream release feed would replace
+        // it with the OpenClaw-branded app, so self-update is disabled.
+        if (Environment.GetEnvironmentVariable("FRONTIERCOWORK_ENABLE_UPSTREAM_UPDATES") != "1")
+        {
+            Logger.Info("Skipping update check: FrontierCoWork updates are installed manually");
+            appState.UpdateInfo = new UpdateCommandCenterInfo
+            {
+                Status = "Skipped",
+                CurrentVersion = AppVersionInfo.Version,
+                CheckedAt = DateTime.UtcNow,
+                Detail = "updates are installed manually"
+            };
+            _updateCheckGate.Release();
+            return true;
+        }
+
         if (PackageHelper.IsPackaged)
         {
             // A Store-installed package is updated by Windows, not by the release updater.

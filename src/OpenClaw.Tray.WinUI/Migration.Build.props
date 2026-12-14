@@ -7,7 +7,8 @@
     <!-- Enabled for the coordinated 2026.9.5 Inno/Store release. Release non-Dev builds
          ship both migration surfaces; Debug, Dev, and preview builds stay excluded below.
          Set this to false to build a release without migration. -->
-    <MigrationProductionEnabled Condition="'$(MigrationProductionEnabled)' == ''">true</MigrationProductionEnabled>
+    <!-- FrontierCoWork: migration hands users to the OpenClaw Store app, so it is off. -->
+    <MigrationProductionEnabled Condition="'$(MigrationProductionEnabled)' == ''">false</MigrationProductionEnabled>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(MigrationProductionEnabled)' == 'true' and '$(Configuration)' == 'Release' and '$(DevBuild)' != 'true'">

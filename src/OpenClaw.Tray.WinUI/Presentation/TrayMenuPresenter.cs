@@ -28,7 +28,7 @@ internal sealed class TrayMenuPresenter
         items.Add(new TrayMenuElement
         {
             Kind = TrayMenuElementKind.BrandHeader,
-            Text = "OpenClaw",
+            Text = "FrontierCoWork",
             AutomationName = "OpenClaw",
         });
         items.Add(BuildDashboardGlance());

@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:OpenClaw.SetupEngine.UI.Controls"
     xmlns:themes="using:OpenClaw.SetupEngine.UI.Themes"
-    Title="OpenClaw setup">
+    Title="FrontierCoWork setup">
 
     <!-- Two-pane shell: the companion (bubble, mascot, step timeline) on the left and the
          navigated page on the right. Pages own only their hero text, body and navigation. -->
@@ -38,7 +38,7 @@
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <controls:OnboardingMascot Mood="Idle" Width="24" Height="24" IsAnimationEnabled="False"
                                            IsInteractive="False" />
-                <TextBlock x:Uid="Onboarding_V2_WindowTitle" Text="OpenClaw setup" Style="{StaticResource CaptionTextBlockStyle}"
+                <TextBlock x:Uid="Onboarding_V2_WindowTitle" Text="FrontierCoWork setup" Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
             </StackPanel>
         </Grid>

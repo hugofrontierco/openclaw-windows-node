@@ -1,6 +1,8 @@
 name: FrontierCoWork installer
 
 on:
+  push:
+    branches: [frontiercowork]
   workflow_dispatch:
     inputs:
       version:
@@ -16,7 +18,7 @@ jobs:
     name: Build FrontierCoWork x64 installer
     runs-on: windows-latest
     env:
-      APP_VERSION: ${{ inputs.version }}
+      APP_VERSION: ${{ inputs.version || '2026.12.8' }}
     steps:
     - uses: actions/checkout@v7
       with:
